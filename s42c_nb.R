@@ -1,0 +1,12 @@
+setwd("D:/投稿/预测模型/预测模型/eGDR_PTH")
+p <- read.csv("output/china_preds.csv")
+nb2 <- function(y, pr, th) sapply(th, function(t){ w <- pr>=t; sum(w & y==1)/length(y) - sum(w & y==0)/length(y) * t/(1-t) })
+th <- c(0.02,0.05,0.10,0.15,0.20,0.25,0.30)
+r <- data.frame(th, full=nb2(p$y,p$p_full,th), xgb=nb2(p$y,p$p_xgb,th),
+                all=sapply(th,function(t) mean(p$y)-(1-mean(p$y))*t/(1-t)))
+print(round(r,4))
+cn <- read.csv("本院数据/hospital_cohort.csv", fileEncoding="UTF-8-BOM")
+nh <- readRDS("output/analytic.rds")
+cur_nh <- as.integer(nh$smoke=="Current")
+smd_b <- function(a,b) (mean(a,na.rm=TRUE)-mean(b,na.rm=TRUE))/sqrt((mean(a,na.rm=TRUE)*(1-mean(a,na.rm=TRUE))+mean(b,na.rm=TRUE)*(1-mean(b,na.rm=TRUE)))/2)
+cat("NH current smoke:", round(mean(cur_nh,na.rm=TRUE),3), " SMD vs CN:", round(smd_b(cn$smoke, cur_nh),2), "\n")

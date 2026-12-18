@@ -2,11 +2,11 @@
 
 This repository contains the core analysis code for the manuscript:
 
-**Estimated Glucose Disposal Rate and Elevated Parathyroid Hormone in US Adults: Association, Mediation by 25-Hydroxyvitamin D and Uric Acid, Mortality Risk With External Validation, and Temporally Validated Prediction in NHANES**
+**Estimated Glucose Disposal Rate and Elevated Parathyroid Hormone in US Adults: Association, Mediation by 25-Hydroxyvitamin D and Uric Acid, Mortality Risk, and Temporally Validated Prediction in NHANES, With External Validation in a Chinese Hospital Cohort**
 
 ## Environment
 
-- R 4.5.2 (packages: `survey`, `survival`, `rms`, `glmnet`, `ranger`, `xgboost`, `mice`, `mediation`, `ggplot2`, `patchwork`, and related dependencies)
+- R 4.5.2 (tested versions: `survey` 4.5, `survival` 3.8.3, `rms` 8.2.1, `glmnet` 5.2, `ranger` 0.18.0, `xgboost` 3.2.1.1, `mice` 3.19.0, `mediation` 4.5.1, `ggplot2` 4.0.4, `patchwork` 1.3.2, `pROC` 1.19.1, `dplyr` 1.2.1)
 - Python 3.x (pandas, numpy) for NHANES XPT download/merge utilities
 
 ## Data
@@ -34,9 +34,13 @@ All scripts reside at the repository root (GitHub web upload flattens folders).
 | `s37_china_build.py` | Chinese hospital cohort assembly and unit harmonization |
 | `s38_china_validate.R` | Locked-model external validation in the Chinese cohort |
 | `s40_evalues.R` | E-values for unmeasured confounding (VanderWeele & Ding 2017) |
+| `s39_china_preds.R` | Export locked-model predicted probabilities for the Chinese cohort |
+| `s41_china_upgrade.R`, `s41b_mice_diag.R`, `s41c_ipw.R` | Chinese-cohort replication upgrade: protocol-based covariate set, designated continuous outcome, prevalence-matched cut point, MICE diagnostics, inverse-probability weighting |
+| `s41d_figS1_render.R`, `s42_china_baseline_dca.R`, `s42d_figS2_recal.R` | Supplementary Figure 1 (eGDR distributions), Supplementary Table S1 statistics, and Supplementary Figure 2 (Chinese-cohort decision-curve and calibration analyses) |
 
 ## Reproduction notes
 
+- Suggested run order follows the script numbering: s00 → s01 → s02 → s03 → s04 (+s04c) → s07 → s08 → s23 → s28 → s33 → s35 → s37 → s38 → s39 → s40 → s41 (+s41b/c/d) → s42 (+s42c/d). Discovery-cohort scripts (s00–s35, s40) require only public NHANES data; Chinese-cohort scripts (s37–s42) require the institutional dataset, which is not publicly available.
 - File paths inside the scripts reflect the authors' local environment and must be adjusted before rerunning.
 - Outputs (estimates, figures) referenced in the manuscript are reproduced by the scripts above; intermediate iteration scripts used during development are omitted for clarity.
 
